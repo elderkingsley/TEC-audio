@@ -23,9 +23,9 @@ class TrackController extends Controller
 
     /**
      * Get all tracks (public - no auth needed)
-     * 
+     *
      * GET /api/tracks
-     * 
+     *
      * @return JsonResponse
      */
     public function index(): JsonResponse
@@ -40,11 +40,11 @@ class TrackController extends Controller
 
     /**
      * Upload a new track (admin only)
-     * 
+     *
      * POST /api/tracks
      * Body: { title, artist?, album?, audio_file, duration? }
      * Headers: { Authorization: Bearer {token} }
-     * 
+     *
      * @param Request $request
      * @return JsonResponse
      */
@@ -62,13 +62,13 @@ class TrackController extends Controller
             'title' => 'required|string|max:255',
             'artist' => 'nullable|string|max:255',
             'album' => 'nullable|string|max:255',
-            'audio_file' => 'required|file|mimes:mp3,wav,ogg,m4a,flac|max:102400', // Max 100MB
+            'audio_file' => 'required|file|mimes:mp3,wav,ogg,m4a,flac|max:2097152', // Max 2GB (2048MB * 1024KB)
             'duration' => 'nullable|integer|min:0',
         ]);
 
         try {
             $file = $request->file('audio_file');
-            
+
             // Generate unique filename to prevent collisions
             $uniqueId = Str::uuid();
             $originalName = $file->getClientOriginalName();
@@ -116,11 +116,11 @@ class TrackController extends Controller
 
     /**
      * Update track metadata (admin only)
-     * 
+     *
      * PUT /api/tracks/{track}
      * Body: { title?, artist?, album? }
      * Headers: { Authorization: Bearer {token} }
-     * 
+     *
      * @param Request $request
      * @param Track $track
      * @return JsonResponse
@@ -155,10 +155,10 @@ class TrackController extends Controller
 
     /**
      * Delete a track (admin only)
-     * 
+     *
      * DELETE /api/tracks/{track}
      * Headers: { Authorization: Bearer {token} }
-     * 
+     *
      * @param Request $request
      * @param Track $track
      * @return JsonResponse

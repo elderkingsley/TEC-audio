@@ -12,7 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+    // Enable CORS for API routes with custom middleware
+    $middleware->api(prepend: [
+        \App\Http\Middleware\Cors::class,
+    ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
